@@ -266,6 +266,27 @@
     main.addEventListener('click', function () { window.open(main.src, '_blank', 'noopener'); });
   });
 
+  // ---------- Long lists: "Show all" toggle (only visible on phones via CSS) ----------
+  document.querySelectorAll('.checklist--compact, .timeline > li > ul, .about__body').forEach(function (list) {
+    var isAbout = list.classList.contains('about__body');
+    var limit = isAbout ? 1 : list.closest('.timeline') ? 2 : 3;
+    var extra = list.children.length - limit;
+    if (extra <= 0) return;
+    list.classList.add('collapsible');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'more-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    var closedLabel = isAbout ? 'Read more ↓' : 'Show ' + extra + ' more ↓';
+    btn.textContent = closedLabel;
+    btn.addEventListener('click', function () {
+      var open = list.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Show less ↑' : closedLabel;
+    });
+    list.parentNode.insertBefore(btn, list.nextSibling);
+  });
+
   // ---------- Footer year ----------
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

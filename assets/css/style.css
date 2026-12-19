@@ -570,6 +570,103 @@ a.cert:hover { color: var(--text); border-color: var(--accent); transform: trans
 .footer p { margin: 0; }
 
 /* ==========================================================
+   Collapsible long lists ("Show all")
+   ========================================================== */
+.more-btn {
+  display: none; align-self: flex-start; text-align: left;
+  margin: 2px 0 10px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: .86rem; font-weight: 600; color: var(--accent);
+}
+
+/* ==========================================================
+   Phone layout (≤ 640px). Desktop is unaffected.
+   ========================================================== */
+@media (max-width: 640px) {
+  body { font-size: 16px; line-height: 1.6; }
+  .section { padding: 52px 0; }
+  .section__head { margin-bottom: 22px; }
+  h2 { font-size: 1.55rem; }
+  .kicker { font-size: .72rem; margin-bottom: .5em; }
+
+  /* Hero: compact round photo first, then the message */
+  .hero { padding: 20px 0 28px; }
+  .hero__grid { gap: 0; }
+  .hero__photo { order: -1; justify-self: start; width: 104px; max-width: 104px; margin: 4px 0 14px; }
+  .hero__photo::before { display: none; }
+  .photo-frame { aspect-ratio: 1 / 1; border-radius: 50%; border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--gold), var(--shadow); }
+  .photo-frame img { object-position: 50% 22%; }
+  .eyebrow { font-size: .75rem; }
+  .hero h1 { font-size: 2rem; margin-top: .4em; }
+  .lede { font-size: .98rem; }
+  .principles { margin-top: 12px; gap: 6px; }
+  .principles li { font-size: .86rem; }
+  .hero__cta { margin: 20px 0 16px; }
+  .hero__cta .btn { flex: 1 1 0; }
+
+  /* Headline numbers */
+  .stats { margin-top: 28px; }
+  .stats > div { padding: 14px 14px; }
+  .stats dt { font-size: 1.08rem; }
+  .stats dd { font-size: .76rem; }
+
+  /* Skills: horizontal swipe row */
+  .skills {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 80%; grid-template-columns: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 28px -16px 0; padding: 0 16px 8px;
+    scrollbar-width: none;
+  }
+  .skills::-webkit-scrollbar { display: none; }
+  .skill { scroll-snap-align: start; padding: 18px; }
+  .skill__icon { width: 34px; height: 34px; margin-bottom: 10px; }
+
+  /* Production systems */
+  .system { border-radius: 14px; margin-bottom: 20px; }
+  .system__gallery { padding: 12px; gap: 8px; }
+  .thumb span { font-size: .66rem; padding: 4px 6px; }
+  .system__body { padding: 18px 16px 20px; }
+  .system__body h3 { font-size: 1.15rem; }
+  .system__body > p { font-size: .93rem; }
+
+  /* Collapsed lists on phones */
+  .collapsible:not(.is-open) > li:nth-child(n+4) { display: none; }
+  .timeline .collapsible:not(.is-open) > li:nth-child(n+3) { display: none; }
+  .collapsible + .more-btn { display: inline-block; }
+  .about__body.collapsible:not(.is-open) > p:nth-child(n+2) { display: none; }
+
+  /* Projects */
+  .projects { gap: 16px; }
+  .project__body { padding: 16px 16px 18px; }
+  .project__body > p { font-size: .9rem; }
+  .project--featured h3 { font-size: 1.15rem; }
+  .project__media--chart { padding: 16px; min-height: 0; }
+  .filters { gap: 6px; }
+  .chip { font-size: .8rem; padding: .4em .85em; }
+
+  /* Research */
+  .pub { padding: 16px; }
+  .pub__title { font-size: 1rem; }
+  .chart-card { padding: 16px; }
+
+  /* Experience & education */
+  .two-col { gap: 36px; }
+  .timeline > li { margin-bottom: 24px; padding-left: 26px; }
+  .timeline ul { font-size: .9rem; }
+  .edu__item, .quotes blockquote, .referees { padding: 16px; }
+
+  /* Credentials: two compact columns */
+  .certs { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cert { padding: 12px; gap: 4px; }
+  .cert__issuer { font-size: .62rem; letter-spacing: .03em; }
+  .cert__name { font-size: .84rem; }
+  .cert__foot { font-size: .7rem; flex-wrap: wrap; gap: 2px 8px; padding-top: 4px; }
+  .cert--member { grid-column: 1 / -1; }
+
+  /* Contact & footer */
+  .contact h2 { font-size: 1.9rem; }
+  .footer { padding-bottom: 84px; }   /* room for the floating WhatsApp button */
+}
+
+/* ==========================================================
    Motion
    ========================================================== */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
