@@ -72,6 +72,8 @@
         c.classList.toggle('is-active', on);
         c.setAttribute('aria-pressed', String(on));
       });
+      var track = document.querySelector('.projects');
+      if (track) track.scrollLeft = 0;   // after filtering, show the first matching card
       projects.forEach(function (p) {
         var cats = p.getAttribute('data-cat').split(' ');
         var show = f === 'all' || cats.indexOf(f) !== -1;

@@ -570,8 +570,15 @@ a.cert:hover { color: var(--text); border-color: var(--accent); transform: trans
 .footer p { margin: 0; }
 
 /* ==========================================================
-   Collapsible long lists ("Show all")
+   Collapsible long lists ("Show all") & swipe hints
    ========================================================== */
+.swipe-hint {
+  display: none; align-items: center; gap: 6px; margin: 0 0 10px;
+  font-size: .78rem; font-weight: 600; color: var(--text-3);
+}
+.swipe-hint span { display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .swipe-hint span { animation: none; } }
 .more-btn {
   display: none; align-self: flex-start; text-align: left;
   margin: 2px 0 10px; padding: 0; border: 0; background: none; cursor: pointer;
@@ -612,7 +619,7 @@ a.cert:hover { color: var(--text); border-color: var(--accent); transform: trans
   /* Skills: horizontal swipe row */
   .skills {
     display: grid; grid-auto-flow: column; grid-auto-columns: 80%; grid-template-columns: none;
-    overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 28px -16px 0; padding: 0 16px 8px;
+    overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 0 16px 8px;
     scrollbar-width: none;
   }
   .skills::-webkit-scrollbar { display: none; }
@@ -633,8 +640,19 @@ a.cert:hover { color: var(--text); border-color: var(--accent); transform: trans
   .collapsible + .more-btn { display: inline-block; }
   .about__body.collapsible:not(.is-open) > p:nth-child(n+2) { display: none; }
 
-  /* Projects */
-  .projects { gap: 16px; }
+  /* Projects: swipeable carousel (same pattern as skills) */
+  .projects {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 86%; grid-template-columns: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 0 16px 10px;
+    scrollbar-width: none; align-items: stretch;
+  }
+  .projects::-webkit-scrollbar { display: none; }
+  .project { scroll-snap-align: start; }
+  .project--featured { grid-column: auto; }
+  .project--featured .project__media { aspect-ratio: auto; }
+  .project:hover { transform: none; }
+  .swipe-hint { display: flex; }
+  .swipe-hint--skills { margin-top: 26px; }
   .project__body { padding: 16px 16px 18px; }
   .project__body > p { font-size: .9rem; }
   .project--featured h3 { font-size: 1.15rem; }
