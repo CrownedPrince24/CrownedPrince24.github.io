@@ -660,8 +660,14 @@ a.cert:hover { color: var(--text); border-color: var(--accent); transform: trans
   .filters { gap: 6px; }
   .chip { font-size: .8rem; padding: .4em .85em; }
 
-  /* Research */
-  .pub { padding: 16px; }
+  /* Research: publications as a swipeable carousel */
+  .pubs {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 88%; grid-template-columns: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px 40px; padding: 0 16px 10px;
+    scrollbar-width: none; align-items: stretch;
+  }
+  .pubs::-webkit-scrollbar { display: none; }
+  .pub { padding: 16px; scroll-snap-align: start; }
   .pub__title { font-size: 1rem; }
   .chart-card { padding: 16px; }
 
